@@ -33,56 +33,80 @@ An AI-powered job application assistant that helps you find, analyze, and apply 
 
 ## Quick Start
 
-### 1. Clone the repository
+### 1. Clone and run setup
 
 ```bash
 git clone https://github.com/yourusername/job-application-agent.git
 cd job-application-agent
+./setup.sh
 ```
 
-### 2. Create virtual environment
+The setup script will:
+- Install system dependencies for PDF generation (pango, glib via Homebrew/apt)
+- Create a Python virtual environment
+- Install Python dependencies
+- Copy example configuration files
+
+### 2. Configure your profile
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
+# Edit your CV (required)
+nano cv/base_cv.md
 
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Configure the application
-
-```bash
-# Copy example files
-cp .env.example .env
-cp cv/example_cv.md cv/base_cv.md
-cp config/candidate_profile.example.yaml config/candidate_profile.yaml
-
-# Edit your CV
-nano cv/base_cv.md  # or use your preferred editor
-
-# Edit your candidate profile
+# Edit your candidate profile (required)
 nano config/candidate_profile.yaml
+
+# (Optional) Add SerpAPI key for automated job search
+nano .env
 ```
 
-### 5. Start the application
+### 3. Start the application
 
 ```bash
-# On macOS (with PDF support):
-DYLD_LIBRARY_PATH="/opt/homebrew/lib" python3 -m uvicorn src.main:app --host 0.0.0.0 --port 8080
+source venv/bin/activate
 
-# On Linux or without PDF support:
-python3 -m uvicorn src.main:app --host 0.0.0.0 --port 8080
+# On macOS:
+DYLD_LIBRARY_PATH="/opt/homebrew/lib" python3 -m uvicorn src.main:app --port 8080
+
+# On Linux:
+python3 -m uvicorn src.main:app --port 8080
 ```
 
-### 6. Open in browser
+### 4. Open in browser
 
 Go to [http://localhost:8080](http://localhost:8080)
 
 Visit [http://localhost:8080/settings](http://localhost:8080/settings) to verify all components are configured correctly.
+
+### Manual Setup (Alternative)
+
+If you prefer manual setup or the script doesn't work for your system:
+
+<details>
+<summary>Click to expand manual setup instructions</summary>
+
+```bash
+# Install system dependencies (for PDF generation)
+# macOS:
+brew install pango glib
+
+# Linux (Debian/Ubuntu):
+sudo apt-get install libpango-1.0-0 libpangocairo-1.0-0 libglib2.0-0
+
+# Create virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Copy configuration files
+cp .env.example .env
+cp cv/example_cv.md cv/base_cv.md
+cp config/candidate_profile.example.yaml config/candidate_profile.yaml
+```
+
+</details>
 
 ## Configuration Files
 
@@ -181,16 +205,21 @@ If not found, download from [claude.ai/download](https://claude.ai/download) and
 
 ### PDF export fails
 
-Install system dependencies:
+Run the setup script to install system dependencies:
+```bash
+./setup.sh
+```
+
+Or install manually:
 ```bash
 # macOS
 brew install pango glib
 
-# Linux
-apt-get install libpango-1.0-0 libglib2.0-0
+# Linux (Debian/Ubuntu)
+sudo apt-get install libpango-1.0-0 libpangocairo-1.0-0 libglib2.0-0
 ```
 
-Then restart the server with the library path:
+Then restart the server with the library path (macOS only):
 ```bash
 DYLD_LIBRARY_PATH="/opt/homebrew/lib" python3 -m uvicorn src.main:app --port 8080
 ```
