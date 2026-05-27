@@ -1,0 +1,50 @@
+career_page_scan:
+  enabled: true
+
+  # Pre-filter: only pass jobs matching these patterns into the pipeline
+  role_filters:
+    title_patterns:
+      - "engineering manager"
+      - "senior engineering manager"
+      - "head of data"
+      - "head of analytics"
+      - "director.*data"
+      - "director.*analytics"
+      - "director.*engineering"
+    location_patterns:
+      - "london"
+      - "uk"
+      - "united kingdom"
+      - "remote"
+
+  companies:
+    - name: Monzo
+      platform: greenhouse
+      board_id: monzo
+
+    - name: Anthropic
+      platform: greenhouse
+      board_id: anthropic
+
+    - name: Wise
+      platform: smartrecruiters
+      company_id: wise
+
+    - name: OpenAI
+      platform: ashby
+      board_id: openai
+
+    - name: Revolut
+      platform: generic_web
+      careers_url: https://www.revolut.com/careers/
+      enabled: false  # Returns 403 — needs browser automation
+
+    - name: Meta
+      platform: generic_web
+      careers_url: https://www.metacareers.com/jobs
+      enabled: false  # Custom internal ATS, requires auth
+
+    - name: Google
+      platform: generic_web
+      careers_url: https://careers.google.com/jobs/results/
+      enabled: false  # Custom internal ATS, requires auth

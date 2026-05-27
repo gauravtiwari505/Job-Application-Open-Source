@@ -1,0 +1,44 @@
+# Environment and secrets
+.env
+*.env.local
+
+# Personal data - DO NOT COMMIT
+cv/base_cv.md
+config/candidate_profile.yaml
+data/jobs.json
+data/pipeline_runs.json
+data/cvs/
+
+# Keep example files
+!cv/example_cv.md
+!config/candidate_profile.example.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.eggs/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log
+/tmp/
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/

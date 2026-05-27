@@ -1,0 +1,52 @@
+# Candidate Profile - Used by resume analyzer and CV tailor for better matching
+# Copy this file to candidate_profile.yaml and fill in your details
+
+candidate:
+  name: "Your Name"
+
+  # === PROFESSIONAL IDENTITY ===
+  professional_summary: |
+    Brief description of your professional background and unique value proposition.
+    What makes you stand out? What's your "bridge" between different domains?
+
+  key_strengths:
+    - "First key strength relevant to your target roles"
+    - "Second key strength"
+    - "Third key strength"
+
+  # === CURRENT ROLE DETAILS ===
+  current_role:
+    company: "Current Company"
+    title: "Your Current Title"
+    location: "City, Country"
+    tenure: "X years"
+
+    teams_managed:  # Remove if not applicable
+      - name: "Team Name"
+        description: "What this team does"
+        impact: "Key metrics or impact"
+
+  # === TARGET ROLES ===
+  target_roles:
+    - "Target Role Title 1"
+    - "Target Role Title 2"
+
+  # === COMPANY PREFERENCES ===
+  company_preferences:
+    preferred_types:
+      - "Tech companies (product-led)"
+      - "Scale-ups (Series B-D)"
+    avoid_types:
+      - "Consulting/services firms"
+
+  # === DEAL BREAKERS ===
+  deal_breakers:
+    - "Pure IC role with no direct reports"
+    - "Relocation required outside preferred region"
+
+  # === CAREER CONTEXT ===
+  career_context:
+    current_level: "Your current level"
+    target_level: "Target level"
+    years_experience: 10
+    location: "City, Country"

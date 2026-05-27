@@ -1,0 +1,22 @@
+search_queries:
+  - "Engineering Manager"
+  - "Senior Engineering Manager"
+  - "Head of Data Engineering"
+  - "Head of Data"
+  - "Director of Data"
+  - "Analytics Director"
+
+locations:
+  - "London, England, United Kingdom"
+  - "United Kingdom"
+
+filters:
+  min_match_score: 60
+  exclude_companies: []
+  max_days_old: 15
+
+schedule:
+  cron: "0 8 */3 * *"  # Every 3 days at 8am
+
+serpapi:
+  results_per_query: 50
